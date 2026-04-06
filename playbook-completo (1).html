@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playbook Completo — Guaderrama Brands</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0F1419;
+  --bg2: #1A2029;
+  --bg3: #232B36;
+  --bg4: #2C3644;
+  --sand: #E8DCC8;
+  --sand-dim: #BFB49E;
+  --gold: #D4A847;
+  --gold-glow: rgba(212,168,71,0.15);
+  --ocean: #3B8DBD;
+  --ocean-dim: #2A6A8F;
+  --coral: #E07B5F;
+  --coral-dim: #C4654B;
+  --teal: #3DBEA8;
+  --teal-dim: #2C9B87;
+  --plum: #A06BA0;
+  --white: #F0ECE4;
+  --text: #D0CBC0;
+  --text-dim: #8A8578;
+  --border: rgba(208,203,192,0.08);
+  --card-bg: rgba(26,32,41,0.7);
+  --card-border: rgba(208,203,192,0.06);
+  --glow: 0 0 40px rgba(212,168,71,0.06);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Outfit',sans-serif; background:var(--bg); color:var(--text); overflow-x:hidden; }
+::selection { background:var(--gold); color:var(--bg); }
+
+/* ── SIDEBAR NAV ── */
+.layout { display:flex; min-height:100vh; }
+.sidebar {
+  width:260px; min-height:100vh; background:var(--bg2);
+  border-right:1px solid var(--border); position:fixed; top:0; left:0;
+  z-index:200; display:flex; flex-direction:column; overflow-y:auto;
+  scrollbar-width:thin; scrollbar-color:var(--bg4) transparent;
+  transition: transform 0.3s ease;
+}
+.sidebar-header {
+  padding:1.5rem 1.2rem 1rem;
+  border-bottom:1px solid var(--border);
+}
+.sidebar-header h1 {
+  font-family:'Playfair Display',serif;
+  font-size:1.15rem; color:var(--gold);
+  letter-spacing:1px; font-weight:700;
+}
+.sidebar-header .sub {
+  font-size:0.65rem; color:var(--text-dim);
+  letter-spacing:2px; text-transform:uppercase; margin-top:0.3rem;
+}
+.nav-group { padding:0.8rem 0; }
+.nav-group-label {
+  padding:0.4rem 1.2rem; font-size:0.6rem;
+  color:var(--gold); letter-spacing:2px;
+  text-transform:uppercase; font-weight:700;
+}
+.nav-item {
+  display:flex; align-items:center; gap:0.6rem;
+  padding:0.55rem 1.2rem; cursor:pointer;
+  font-size:0.8rem; color:var(--text-dim);
+  transition:all 0.2s; border-left:2px solid transparent;
+  text-decoration:none;
+}
+.nav-item:hover { color:var(--sand); background:rgba(255,255,255,0.03); }
+.nav-item.active {
+  color:var(--gold); background:var(--gold-glow);
+  border-left-color:var(--gold); font-weight:600;
+}
+.nav-item .nav-icon { font-size:0.9rem; min-width:20px; text-align:center; }
+
+/* ── MOBILE TOGGLE ── */
+.mobile-toggle {
+  display:none; position:fixed; top:0.8rem; left:0.8rem;
+  z-index:300; width:40px; height:40px; border-radius:10px;
+  background:var(--bg2); border:1px solid var(--border);
+  color:var(--gold); font-size:1.2rem; cursor:pointer;
+  align-items:center; justify-content:center;
+}
+.overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:150; }
+
+/* ── MAIN CONTENT ── */
+.content { margin-left:260px; flex:1; padding:2rem 2.5rem 4rem; max-width:960px; }
+
+.section { display:none; animation:fadeIn 0.35s ease; }
+.section.active { display:block; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── TYPOGRAPHY ── */
+.page-title {
+  font-family:'Playfair Display',serif;
+  font-size:2rem; color:var(--sand); font-weight:700;
+  margin-bottom:0.3rem; line-height:1.2;
+}
+.page-sub { color:var(--text-dim); font-size:0.9rem; margin-bottom:2rem; line-height:1.5; }
+h3.sec-h {
+  font-family:'Playfair Display',serif;
+  font-size:1.25rem; color:var(--sand); margin:2rem 0 1rem;
+  padding-bottom:0.5rem; border-bottom:1px solid var(--border);
+}
+h4.sub-h { font-size:0.95rem; font-weight:600; color:var(--sand); margin:1.2rem 0 0.6rem; }
+
+/* ── CARDS ── */
+.card {
+  background:var(--card-bg); border:1px solid var(--card-border);
+  border-radius:14px; padding:1.5rem; margin-bottom:1rem;
+  backdrop-filter:blur(8px); transition:all 0.25s;
+}
+.card:hover { border-color:rgba(212,168,71,0.15); box-shadow:var(--glow); }
+.card h4 { font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--sand); margin-bottom:0.5rem; }
+.card p { font-size:0.85rem; line-height:1.65; color:var(--text); }
+
+.card-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1rem; }
+
+/* ── ACCENT BARS ── */
+.accent-ocean { border-left:3px solid var(--ocean); }
+.accent-coral { border-left:3px solid var(--coral); }
+.accent-teal { border-left:3px solid var(--teal); }
+.accent-gold { border-left:3px solid var(--gold); }
+.accent-plum { border-left:3px solid var(--plum); }
+
+/* ── BADGES ── */
+.badge {
+  display:inline-block; padding:0.2rem 0.6rem; border-radius:50px;
+  font-size:0.65rem; font-weight:600; letter-spacing:0.5px; margin:0.15rem 0.2rem;
+}
+.b-ocean { background:rgba(59,141,189,0.15); color:var(--ocean); }
+.b-coral { background:rgba(224,123,95,0.15); color:var(--coral); }
+.b-teal { background:rgba(61,190,168,0.15); color:var(--teal); }
+.b-gold { background:rgba(212,168,71,0.2); color:var(--gold); }
+.b-best { background:var(--gold); color:var(--bg); }
+.b-plum { background:rgba(160,107,160,0.15); color:var(--plum); }
+
+/* ── TABLES ── */
+.tbl {
+  width:100%; border-collapse:separate; border-spacing:0;
+  background:var(--bg2); border-radius:12px; overflow:hidden;
+  border:1px solid var(--card-border); margin-bottom:1.5rem;
+  font-size:0.82rem;
+}
+.tbl thead th {
+  padding:0.8rem 1rem; text-align:left; font-size:0.68rem;
+  font-weight:700; letter-spacing:1px; text-transform:uppercase;
+  background:var(--bg4); color:var(--sand-dim); border-bottom:1px solid var(--border);
+}
+.tbl td {
+  padding:0.75rem 1rem; border-bottom:1px solid var(--border);
+  vertical-align:top; line-height:1.5;
+}
+.tbl tr:last-child td { border-bottom:none; }
+.tbl tr:hover td { background:rgba(255,255,255,0.02); }
+
+/* ── HIGHLIGHT BOX ── */
+.hl {
+  background:linear-gradient(135deg,rgba(212,168,71,0.06),rgba(59,141,189,0.04));
+  border:1px solid rgba(212,168,71,0.12); border-radius:12px;
+  padding:1.3rem 1.5rem; margin:1rem 0 1.5rem;
+}
+.hl h4 { font-family:'Playfair Display',serif; font-size:1rem; color:var(--gold); margin-bottom:0.4rem; }
+.hl p { font-size:0.85rem; line-height:1.65; }
+
+/* ── QUOTE BOX ── */
+.quote-box {
+  border-left:3px solid var(--gold); padding:1rem 1.4rem;
+  margin:1.2rem 0; background:rgba(212,168,71,0.04); border-radius:0 10px 10px 0;
+}
+.quote-box p { font-style:italic; font-size:0.88rem; line-height:1.6; color:var(--sand-dim); }
+.quote-box .author { font-style:normal; font-size:0.75rem; color:var(--gold); margin-top:0.4rem; font-weight:600; }
+
+/* ── ACCORDION ── */
+.acc-item { background:var(--bg2); border:1px solid var(--card-border); border-radius:10px; margin-bottom:0.5rem; overflow:hidden; }
+.acc-head {
+  padding:0.9rem 1.2rem; cursor:pointer; display:flex;
+  align-items:center; justify-content:space-between;
+  font-weight:600; font-size:0.88rem; color:var(--sand-dim);
+  transition:background 0.2s; user-select:none;
+}
+.acc-head:hover { background:rgba(255,255,255,0.03); color:var(--sand); }
+.acc-head .arr { transition:transform 0.3s; font-size:0.7rem; color:var(--text-dim); }
+.acc-item.open .acc-head { color:var(--gold); }
+.acc-item.open .acc-head .arr { transform:rotate(180deg); }
+.acc-body { max-height:0; overflow:hidden; transition:max-height 0.4s ease; padding:0 1.2rem; }
+.acc-item.open .acc-body { max-height:3000px; padding:0 1.2rem 1.2rem; }
+.acc-body p,.acc-body li { font-size:0.85rem; line-height:1.65; }
+.acc-body ul { padding-left:1.1rem; margin-top:0.4rem; }
+.acc-body li { margin-bottom:0.35rem; }
+
+/* ── SPIN VISUAL ── */
+.spin-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:0.8rem; margin:1rem 0 1.5rem; }
+.spin-card {
+  background:var(--bg2); border:1px solid var(--card-border);
+  border-radius:12px; padding:1.2rem; text-align:center;
+}
+.spin-letter {
+  font-family:'Playfair Display',serif; font-size:2rem;
+  font-weight:800; margin-bottom:0.3rem;
+}
+.spin-card .spin-name { font-size:0.7rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--text-dim); margin-bottom:0.5rem; }
+.spin-card p { font-size:0.8rem; line-height:1.5; color:var(--text); }
+
+/* ── OBJECTION CARDS ── */
+.obj-card {
+  background:var(--bg2); border:1px solid var(--card-border);
+  border-radius:12px; padding:1.4rem; margin-bottom:0.8rem;
+  border-left:3px solid var(--plum);
+}
+.obj-card .obj-q { font-weight:700; color:var(--coral); font-size:0.92rem; margin-bottom:0.8rem; }
+.obj-step { display:flex; gap:0.6rem; margin-bottom:0.4rem; font-size:0.83rem; line-height:1.5; }
+.obj-letter {
+  min-width:22px; height:22px; border-radius:6px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:0.65rem; font-weight:700; flex-shrink:0; margin-top:1px;
+}
+.obj-letter.a { background:rgba(61,190,168,0.15); color:var(--teal); }
+.obj-letter.r { background:rgba(59,141,189,0.15); color:var(--ocean); }
+.obj-letter.c { background:rgba(212,168,71,0.15); color:var(--gold); }
+
+/* ── FRAG CARDS ── */
+.frag-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:0.8rem; margin:1rem 0; }
+.frag-card {
+  background:var(--bg2); border:1px solid var(--card-border);
+  border-radius:12px; padding:1.2rem; transition:all 0.2s;
+}
+.frag-card:hover { border-color:rgba(61,190,168,0.2); }
+.frag-name { font-family:'Playfair Display',serif; font-size:1.05rem; color:var(--sand); margin-bottom:0.2rem; }
+.frag-gender { font-size:0.6rem; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:0.5rem; }
+.frag-gender.f { color:var(--coral); }
+.frag-gender.m { color:var(--ocean); }
+.note-r { font-size:0.78rem; margin-bottom:0.2rem; display:flex; gap:0.5rem; }
+.note-l { font-weight:700; font-size:0.62rem; letter-spacing:0.5px; text-transform:uppercase; color:var(--text-dim); min-width:55px; }
+.frag-insp { margin-top:0.6rem; padding-top:0.6rem; border-top:1px solid var(--border); font-size:0.78rem; font-style:italic; color:var(--text-dim); line-height:1.4; }
+
+/* ── CHECKLIST ── */
+.check-list { list-style:none; padding:0; }
+.check-list li {
+  padding:0.5rem 0.6rem; font-size:0.85rem; display:flex; align-items:flex-start; gap:0.6rem;
+  border-bottom:1px solid var(--border); cursor:pointer; transition:opacity 0.2s;
+}
+.check-list li:last-child { border-bottom:none; }
+.check-list li .chk {
+  width:18px; height:18px; border-radius:5px; border:2px solid var(--text-dim);
+  flex-shrink:0; margin-top:1px; display:flex; align-items:center; justify-content:center;
+  font-size:0.7rem; transition:all 0.2s; color:transparent;
+}
+.check-list li.done .chk { background:var(--teal); border-color:var(--teal); color:var(--bg); }
+.check-list li.done { opacity:0.5; text-decoration:line-through; }
+
+/* ── STATS ── */
+.stats-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:0.8rem; margin-bottom:1.5rem; }
+.stat-box {
+  background:var(--bg2); border:1px solid var(--card-border);
+  border-radius:12px; padding:1rem; text-align:center;
+}
+.stat-num { font-family:'Playfair Display',serif; font-size:1.6rem; font-weight:700; color:var(--gold); }
+.stat-label { font-size:0.68rem; color:var(--text-dim); margin-top:0.2rem; letter-spacing:0.5px; }
+
+/* ── COLLAB CHIPS ── */
+.chips { display:flex; flex-wrap:wrap; gap:0.5rem; margin:0.5rem 0 1.5rem; }
+.chip {
+  background:var(--bg3); border:1px solid var(--card-border);
+  padding:0.4rem 0.9rem; border-radius:50px;
+  font-size:0.78rem; font-weight:500; color:var(--sand-dim);
+}
+
+/* ── FIT TABLE ── */
+.fit-h { color:var(--teal); font-weight:700; }
+.fit-m { color:var(--gold); }
+.fit-l { color:var(--bg4); }
+
+/* ── TIMELINE ── */
+.timeline { position:relative; padding-left:2rem; margin:1rem 0 1.5rem; }
+.timeline::before { content:''; position:absolute; left:8px; top:0; bottom:0; width:2px; background:var(--bg4); }
+.tl-item { position:relative; margin-bottom:1.2rem; }
+.tl-item::before {
+  content:''; position:absolute; left:-2rem; top:4px;
+  width:12px; height:12px; border-radius:50%;
+  background:var(--gold); border:2px solid var(--bg);
+}
+.tl-item .tl-label { font-size:0.7rem; font-weight:700; color:var(--gold); letter-spacing:1px; text-transform:uppercase; }
+.tl-item .tl-title { font-weight:600; font-size:0.9rem; color:var(--sand); margin:0.2rem 0; }
+.tl-item p { font-size:0.82rem; color:var(--text); line-height:1.5; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:860px) {
+  .sidebar { transform:translateX(-100%); z-index:250; }
+  .sidebar.open { transform:translateX(0); }
+  .overlay.show { display:block; }
+  .mobile-toggle { display:flex; }
+  .content { margin-left:0; padding:3.5rem 1.2rem 4rem; }
+  .card-grid,.spin-grid,.frag-grid { grid-template-columns:1fr; }
+  .page-title { font-size:1.5rem; }
+  .stats-row { grid-template-columns:repeat(3,1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- MOBILE TOGGLE -->
+<button class="mobile-toggle" onclick="toggleSidebar()">☰</button>
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<div class="layout">
+<!-- ═══ SIDEBAR ═══ -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h1>Playbook de Ventas</h1>
+    <div class="sub">Guaderrama Brands — B2B</div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">General</div>
+    <a class="nav-item active" data-s="resumen"><span class="nav-icon">📊</span>Resumen</a>
+    <a class="nav-item" data-s="libros"><span class="nav-icon">📚</span>7 Libros Esenciales</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Las 3 Marcas</div>
+    <a class="nav-item" data-s="ig"><span class="nav-icon">🎨</span>Ivan Guaderrama</a>
+    <a class="nav-item" data-s="mia"><span class="nav-icon">💎</span>MIA Jewelry</a>
+    <a class="nav-item" data-s="ce"><span class="nav-icon">🌿</span>Cabo Essence</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Proceso de Ventas</div>
+    <a class="nav-item" data-s="prep"><span class="nav-icon">🔍</span>1. Preparación</a>
+    <a class="nav-item" data-s="contacto"><span class="nav-icon">👋</span>2. Primer Contacto</a>
+    <a class="nav-item" data-s="spin"><span class="nav-icon">🎯</span>3. Visita SPIN</a>
+    <a class="nav-item" data-s="obj"><span class="nav-icon">🛡️</span>4. Objeciones ARC</a>
+    <a class="nav-item" data-s="cierre"><span class="nav-icon">🤝</span>5. Cierre</a>
+    <a class="nav-item" data-s="post"><span class="nav-icon">📈</span>6. Post-Venta 90 Días</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Psicología Avanzada</div>
+    <a class="nav-item" data-s="precio"><span class="nav-icon">💰</span>Psicología del Precio</a>
+    <a class="nav-item" data-s="cuerpo"><span class="nav-icon">👁️</span>Lenguaje Corporal</a>
+    <a class="nav-item" data-s="urgencia"><span class="nav-icon">⏳</span>Urgencia Genuina</a>
+    <a class="nav-item" data-s="propuesta"><span class="nav-icon">📄</span>Propuesta Escrita</a>
+    <a class="nav-item" data-s="silencio"><span class="nav-icon">🤫</span>Poder del Silencio</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Apéndices</div>
+    <a class="nav-item" data-s="guiones"><span class="nav-icon">🎭</span>Guiones SPIN × Prospecto</a>
+    <a class="nav-item" data-s="check"><span class="nav-icon">✅</span>Checklist Pre-Visita</a>
+  </div>
+</nav>
+
+<!-- ═══ CONTENT ═══ -->
+<main class="content">
+
+<!-- ══════════ RESUMEN ══════════ -->
+<div class="section active" id="s-resumen">
+  <h1 class="page-title">Vista General</h1>
+  <p class="page-sub">Tres marcas premium nacidas en Los Cabos. Un sistema de ventas basado en los 7 mejores libros del mundo.</p>
+
+  <div class="stats-row">
+    <div class="stat-box"><div class="stat-num">3</div><div class="stat-label">Marcas</div></div>
+    <div class="stat-box"><div class="stat-num">20+</div><div class="stat-label">Años</div></div>
+    <div class="stat-box"><div class="stat-num">Top 10%</div><div class="stat-label">TripAdvisor</div></div>
+    <div class="stat-box"><div class="stat-num">8</div><div class="stat-label">Fragancias</div></div>
+    <div class="stat-box"><div class="stat-num">7</div><div class="stat-label">Etapas de venta</div></div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card accent-ocean" style="cursor:pointer" onclick="goTo('ig')">
+      <h4>🎨 Ivan Guaderrama — Arte Interactivo</h4>
+      <p>Galería #1 de América. Obras que cobran vida con app propia. Mont Blanc, NASA, Coca-Cola.</p>
+      <div style="margin-top:0.8rem"><span class="badge b-ocean">Giclée</span><span class="badge b-ocean">Interactivos</span><span class="badge b-ocean">Pet Paradise</span><span class="badge b-ocean">Mini Canvas</span><span class="badge b-ocean">Mirrors</span></div>
+    </div>
+    <div class="card accent-coral" style="cursor:pointer" onclick="goTo('mia')">
+      <h4>💎 MIA Jewelry Design</h4>
+      <p>Joyería artesanal con Realidad Aumentada. Perlas naturales, oro, plata. Hecha a mano en Los Cabos.</p>
+      <div style="margin-top:0.8rem"><span class="badge b-coral">Sea Bless</span><span class="badge b-coral">Masterpieces of Love</span><span class="badge b-coral">Love Signs</span></div>
+    </div>
+    <div class="card accent-teal" style="cursor:pointer" onclick="goTo('ce')">
+      <h4>🌿 Cabo Essence — Perfumería Orgánica</h4>
+      <p>El único perfume nacido en Los Cabos. 100% orgánico, vegano, botella de bambú. 8 fragancias.</p>
+      <div style="margin-top:0.8rem"><span class="badge b-best">★ Baja Bloom</span><span class="badge b-best">★ Victorious</span><span class="badge b-teal">4 Mujer</span><span class="badge b-teal">4 Hombre</span></div>
+    </div>
+  </div>
+
+  <h3 class="sec-h">Matriz de Fit por Retailer</h3>
+  <table class="tbl">
+    <thead><tr><th>Tipo de Retailer</th><th>🎨 Ivan G.</th><th>💎 MIA</th><th>🌿 Cabo E.</th></tr></thead>
+    <tbody>
+      <tr><td>Galerías de arte</td><td class="fit-h">● Alto</td><td class="fit-l">○ Bajo</td><td class="fit-l">○ Bajo</td></tr>
+      <tr><td>Hoteles boutique / lujo</td><td class="fit-h">● Alto</td><td class="fit-h">● Alto</td><td class="fit-h">● Alto</td></tr>
+      <tr><td>Boutiques de moda</td><td class="fit-l">○ Bajo</td><td class="fit-h">● Alto</td><td class="fit-m">◐ Medio</td></tr>
+      <tr><td>Concept stores</td><td class="fit-h">● Alto</td><td class="fit-h">● Alto</td><td class="fit-h">● Alto</td></tr>
+      <tr><td>Tiendas de regalo turísticas</td><td class="fit-m">◐ Medio</td><td class="fit-h">● Alto</td><td class="fit-h">● Alto</td></tr>
+      <tr><td>Spas de lujo</td><td class="fit-l">○ Bajo</td><td class="fit-m">◐ Medio</td><td class="fit-h">● Alto</td></tr>
+      <tr><td>Tiendas orgánicas / naturales</td><td class="fit-l">○ Bajo</td><td class="fit-l">○ Bajo</td><td class="fit-h">● Alto</td></tr>
+    </tbody>
+  </table>
+
+  <div class="hl">
+    <h4>🧭 Filosofía AIDA + Venta Consultiva</h4>
+    <p><strong>Atención</strong> → gancho relevante · <strong>Interés</strong> → resolver necesidad · <strong>Deseo</strong> → urgencia y exclusividad · <strong>Acción</strong> → propuesta de bajo riesgo. No venta agresiva: relaciones mutuamente beneficiosas.</p>
+  </div>
+</div>
+
+<!-- ══════════ 7 LIBROS ══════════ -->
+<div class="section" id="s-libros">
+  <h1 class="page-title">Los 7 Libros Esenciales</h1>
+  <p class="page-sub">Cada libro aporta una pieza del sistema. Referencia rápida de qué aprender de cada uno.</p>
+
+  <div class="card accent-ocean"><h4>1. SPIN Selling — Neil Rackham</h4><p>35,000 visitas analizadas. 4 tipos de preguntas: Situación → Problema → Implicación → Necesidad-beneficio. Los mejores vendedores hacen 10× más preguntas de Implicación. No presentes el producto hasta que el cliente articule su propio problema.</p><div style="margin-top:0.6rem"><span class="badge b-ocean">Usa en: Visita en persona, preguntas min 3-8</span></div></div>
+
+  <div class="card accent-coral"><h4>2. The Challenger Sale — Dixon & Adamson</h4><p>El mejor vendedor no construye relaciones — enseña. No preguntes qué quieren: muéstrales algo que no sabían que necesitaban. Capacitar al equipo del retailer multiplica tus ventas sin costo extra.</p><div style="margin-top:0.6rem"><span class="badge b-coral">Usa en: Apertura, presentación de valor, capacitación</span></div></div>
+
+  <div class="card accent-gold"><h4>3. Never Split the Difference — Chris Voss (FBI)</h4><p>Etiquetado emocional: "Parece que el espacio es prioridad..." Preguntas calibradas: "¿Cómo podría funcionar para su negocio?" El 'no estratégico' hace que muchos digan sí. Reactivación: "Parece que ya no es prioridad..."</p><div style="margin-top:0.6rem"><span class="badge b-gold">Usa en: Objeciones, reactivación de prospectos fríos</span></div></div>
+
+  <div class="card accent-teal"><h4>4. Fanatical Prospecting — Jeb Blount</h4><p>Regla 3-3-3: 3 contactos nuevos, 3 seguimientos, 3 cierres por día. Agrega 3 prospectos nuevos a tu lista cada semana. Cadencia óptima: día 1, 7, 15, 30, 60, 90.</p><div style="margin-top:0.6rem"><span class="badge b-teal">Usa en: Pipeline, cadencia de seguimiento</span></div></div>
+
+  <div class="card accent-plum"><h4>5. Exactly What to Say — Phil M. Jones</h4><p>"No sé si esto tiene sentido para su negocio, pero..." — baja la guardia. "¿Estaría abierto a...?" — invitación sin presión. El primer objeto físico en manos del cliente es el que más se vende.</p><div style="margin-top:0.6rem"><span class="badge b-plum">Usa en: Primer contacto, apertura, cierre</span></div></div>
+
+  <div class="card accent-ocean"><h4>6. Influence — Robert Cialdini</h4><p>Autoridad: cita Mont Blanc, NASA, TripAdvisor desde el minuto 1. Prueba social: "Ya está en The Cape y Quivira." Escasez: edición limitada. Posesión: deja el producto en sus manos el mayor tiempo posible.</p><div style="margin-top:0.6rem"><span class="badge b-ocean">Usa en: Toda la presentación</span></div></div>
+
+  <div class="card accent-coral"><h4>7. To Sell is Human — Daniel Pink</h4><p>Attunement: sintoniza con el negocio antes de hablar de ti. Buoyancy: el 'no' es información, no rechazo (promedio: 12 noes antes del sí). Clarity: simplifica la decisión. Visita martes o miércoles 10am-12pm.</p><div style="margin-top:0.6rem"><span class="badge b-coral">Usa en: Mentalidad general, primer contacto</span></div></div>
+</div>
+
+<!-- ══════════ IVAN GUADERRAMA ══════════ -->
+<div class="section" id="s-ig">
+  <h1 class="page-title">Ivan Guaderrama</h1>
+  <p class="page-sub">"Where Technology Transforms Art into Experience" — Galería #1 de Arte Interactivo de América. Top 10% TripAdvisor mundial. Casi 20 años de innovación.</p>
+
+  <h3 class="sec-h">Colaboraciones de Alto Impacto</h3>
+  <div class="chips"><div class="chip">🖊️ Mont Blanc</div><div class="chip">🚀 NASA</div><div class="chip">🥤 Coca-Cola</div><div class="chip">🏠 Ronald McDonald House</div><div class="chip">🏖️ One&Only Palmilla</div></div>
+
+  <h3 class="sec-h">Catálogo Retail</h3>
+  <table class="tbl">
+    <thead><tr><th>Producto</th><th>Descripción</th><th>Best Sellers</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Giclée Prints</strong><br><span style="font-size:0.7rem;color:var(--text-dim)">60×60 cm</span></td><td>Prints de alta calidad en papel de arte, enrollados. Se pueden enmarcar.</td><td><span class="badge b-best">★ Tree of Life</span> Ay Chihuahua, Los Cabos in Your Heart</td></tr>
+      <tr><td><strong>Diseños Interactivos</strong></td><td>Cobran vida con app propia. Sonido, movimiento, efectos visuales.</td><td><span class="badge b-best">★ Chosen</span> Corazones, Ángeles</td></tr>
+      <tr><td><strong>Pet Paradise</strong></td><td>Giclées de mascotas en estilo vibrante. Mercado enorme.</td><td><span class="badge b-best">★ Euphoric Spectrum</span></td></tr>
+      <tr><td><strong>Smiling Jesus</strong></td><td>Colección de fe. Turismo religioso/espiritual.</td><td><span class="badge b-best">★ Jesus The Light of Love</span></td></tr>
+      <tr><td><strong>Mini Canvas</strong></td><td>Canvas en caballete de madera. Precio accesible, alto volumen.</td><td>Ballena, El Arco, Blessed</td></tr>
+      <tr><td><strong>Compact Mirror</strong></td><td>Espejos compactos artísticos. Funcional + artístico. Alta rotación.</td><td>Corazones, "Today I Choose Joy"</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sec-h">Argumentos de Venta</h3>
+  <div class="acc-item"><div class="acc-head" onclick="toggleAcc(this)"><span>🎯 Experiencia memorable + publicidad orgánica</span><span class="arr">▼</span></div><div class="acc-body"><p>"Sus clientes no solo ven arte, lo viven. Cada pieza genera experiencia memorable que se comparte en redes — publicidad orgánica para su espacio."</p></div></div>
+  <div class="acc-item"><div class="acc-head" onclick="toggleAcc(this)"><span>🏆 Credibilidad que se transfiere</span><span class="arr">▼</span></div><div class="acc-body"><p>"Galería #1 de Arte Interactivo de América, Top 10% TripAdvisor, colaboraciones con Mont Blanc, NASA, Coca-Cola. Esa credibilidad se transfiere a su espacio."</p></div></div>
+  <div class="acc-item"><div class="acc-head" onclick="toggleAcc(this)"><span>💰 Productos para todo presupuesto</span><span class="arr">▼</span></div><div class="acc-body"><p>"Desde espejos compactos y mini canvas hasta Giclées y relieves interactivos. Alta rotación en accesible, alto margen en premium."</p></div></div>
+  <div class="acc-item"><div class="acc-head" onclick="toggleAcc(this)"><span>📱 Imán de redes sociales</span><span class="arr">▼</span></div><div class="acc-body"><p>"El arte interactivo con app es un imán de redes sociales. Los clientes graban y comparten = publicidad gratuita para su tienda."</p></div></div>
+</div>
+
+<!-- ══════════ MIA JEWELRY ══════════ -->
+<div class="section" id="s-mia">
+  <h1 class="page-title">MIA Jewelry Design</h1>
+  <p class="page-sub">"Celebrando la belleza única y auténtica de cada mujer." Diseñada por Imelda Guaderrama. Única joyería en el mundo con Realidad Aumentada integrada.</p>
+
+  <h3 class="sec-h">Colecciones</h3>
+  <div class="card-grid">
+    <div class="card accent-coral"><h4>🐚 Sea Bless Collection</h4><p>Inspirada en el mar de Los Cabos. Perlas naturales, corazones, elementos marinos. Collares, aretes, pulseras y anillos en oro y plata.</p></div>
+    <div class="card accent-coral"><h4>💕 Masterpieces of Love</h4><p>Mensajes de amor y corazones artísticos. Piezas con alta carga emocional. Conexión profunda con la clienta.</p></div>
+    <div class="card accent-coral"><h4>✨ Love Signs</h4><p>Aretes chicos de perlas redondas. Elegantes, versátiles, uso diario. Alta rotación, precio accesible.</p></div>
+  </div>
+
+  <div style="margin:1rem 0"><span class="badge b-coral">Aretes (perlas, colgantes, huggies)</span><span class="badge b-coral">Collares (corazón, perla, colibrí)</span><span class="badge b-coral">Pulseras (dijes)</span><span class="badge b-coral">Anillos</span></div>
+  <p style="font-size:0.85rem;color:var(--text-dim)"><strong>Materiales:</strong> Perlas naturales · Oro · Plata · Piedras · Acabados artesanales hechos a mano en Los Cabos.</p>
+
+  <h3 class="sec-h">Argumentos de Venta</h3>
+  <div class="acc-item"><div class="acc-head" onclick="toggleAcc(this)"><span>🌎 Exclusividad — no existe en otro lado</span><span class="arr">▼</span></div><div class="acc-body"><p>"Joyería hecha a mano en Los Cabos que celebra la belleza auténtica. Algo original que sus clientas no encontrarán en ningún otro lugar."</p></div></div>
+  <div class="acc-item"><div class="acc-head" onclick="toggleAcc(this)"><span>📱 Realidad Aumentada integrada</span><span class="arr">▼</span></div><div class="acc-body"><p>"Única joyería en el mundo con experiencia de Realidad Aumentada. La compra se convierte en experiencia tecnológica que sorprende y genera recuerdo."</p></div></div>
+  <div class="acc-item"><div class="acc-head" onclick="toggleAcc(this)"><span>📖 Historia que vende sola</span><span class="arr">▼</span></div><div class="acc-body"><p>"Cada pieza viene con su historia — facilita la venta para el equipo de piso. El cliente no solo compra una joya, compra un significado."</p></div></div>
+  <div class="acc-item"><div class="acc-head" onclick="toggleAcc(this)"><span>📈 Márgenes + alta rotación turística</span><span class="arr">▼</span></div><div class="acc-body"><p>"Márgenes atractivos con producto de alta rotación en temporada turística. Rango medio-premium ideal para recuerdos auténticos."</p></div></div>
+</div>
+
+<!-- ══════════ CABO ESSENCE ══════════ -->
+<div class="section" id="s-ce">
+  <h1 class="page-title">Cabo Essence</h1>
+  <p class="page-sub">"El único perfume nacido y creado en Los Cabos." 100% orgánico, vegano, sustentable. Botella de bambú. Ya en The Cape, Quivira y Grupo Edith's.</p>
+
+  <div class="card-grid">
+    <div class="card accent-teal"><h4>🌱 Sustentable</h4><p>Ingredientes naturales. Botellas de bambú — impacto positivo en el planeta.</p></div>
+    <div class="card accent-teal"><h4>🧴 Puro y Natural</h4><p>Libre de químicos y alcoholes. Notas frescas, florales, amaderadas, cítricas, frutales.</p></div>
+    <div class="card accent-teal"><h4>✈️ Compañero de Viaje</h4><p>Pasa seguridad del aeropuerto. Regalo memorable. Kit incluido (bolsa + tarjeta).</p></div>
+    <div class="card accent-teal"><h4>📍 Exclusividad Territorial</h4><p>Único perfume nacido en Los Cabos. Conexión auténtica con la cultura local.</p></div>
+  </div>
+
+  <h3 class="sec-h">Fragancias para Mujer</h3>
+  <div class="frag-grid">
+    <div class="frag-card"><div class="frag-gender f">MUJER</div><div class="frag-name">Baja Bloom <span class="badge b-best" style="font-size:0.55rem;vertical-align:middle">★ BEST SELLER</span></div><div class="note-r"><span class="note-l">Top</span>Mandarina, Lavanda</div><div class="note-r"><span class="note-l">Corazón</span>Azahar, Jazmín</div><div class="note-r"><span class="note-l">Base</span>Almizcle, Vainilla, Benjuí</div><div class="frag-insp">La mujer que florece en cualquier situación.</div></div>
+    <div class="frag-card"><div class="frag-gender f">MUJER</div><div class="frag-name">Oceans</div><div class="note-r"><span class="note-l">Top</span>Mandarina, Limón, Pera</div><div class="note-r"><span class="note-l">Corazón</span>Jazmín, Rosa, Lirio</div><div class="note-r"><span class="note-l">Base</span>Cedro, Almizcle Blanco, Benjuí</div><div class="frag-insp">La mujer aventurera con fe y coraje.</div></div>
+    <div class="frag-card"><div class="frag-gender f">MUJER</div><div class="frag-name">Blue Hope</div><div class="note-r"><span class="note-l">Top</span>Bergamota, Silvestre, Manzana Verde</div><div class="note-r"><span class="note-l">Corazón</span>Jazmín, Bambú, Rosa Blanca</div><div class="note-r"><span class="note-l">Base</span>Cedro, Almizcle, Ámbar</div><div class="frag-insp">El azul de Los Cabos — optimismo y esperanza.</div></div>
+    <div class="frag-card"><div class="frag-gender f">MUJER</div><div class="frag-name">Beautiful</div><div class="note-r"><span class="note-l">Top</span>Jazmín, Iris</div><div class="note-r"><span class="note-l">Corazón</span>Azahar</div><div class="note-r"><span class="note-l">Base</span>Vainilla, Pachulí</div><div class="frag-insp">La serenidad de un amanecer en Los Cabos.</div></div>
+  </div>
+
+  <h3 class="sec-h">Fragancias para Hombre</h3>
+  <div class="frag-grid">
+    <div class="frag-card"><div class="frag-gender m">HOMBRE</div><div class="frag-name">Victorious <span class="badge b-best" style="font-size:0.55rem;vertical-align:middle">★ BEST SELLER</span></div><div class="note-r"><span class="note-l">Top</span>Salvia, Palo de Rosa, Cardamomo</div><div class="note-r"><span class="note-l">Corazón</span>Rosa, Narciso, Geranio</div><div class="note-r"><span class="note-l">Base</span>Cedro, Vetiver</div><div class="frag-insp">El hombre que nunca se rinde, con coraje.</div></div>
+    <div class="frag-card"><div class="frag-gender m">HOMBRE</div><div class="frag-name">Cabo Aqua</div><div class="note-r"><span class="note-l">Top</span>Bergamota, Manzana</div><div class="note-r"><span class="note-l">Corazón</span>Pachulí, Rosa, Jazmín</div><div class="note-r"><span class="note-l">Base</span>Cedro, Vetiver, Incienso, Benjuí</div><div class="frag-insp">La frescura y aventura de las aguas de Los Cabos.</div></div>
+    <div class="frag-card"><div class="frag-gender m">HOMBRE</div><div class="frag-name">Sea & Sand</div><div class="note-r"><span class="note-l">Top</span>Almendra, Azafrán</div><div class="note-r"><span class="note-l">Corazón</span>Jazmín Egipcio, Cedro</div><div class="note-r"><span class="note-l">Base</span>Madera de Cedro</div><div class="frag-insp">Libertad y tranquilidad de playas vírgenes.</div></div>
+    <div class="frag-card"><div class="frag-gender m">HOMBRE</div><div class="frag-name">Eternus</div><div class="note-r"><span class="note-l">Top</span>Lavanda, Salvia, Bergamota</div><div class="note-r"><span class="note-l">Corazón</span>Palo de Rosa, Cocoa, Geranio</div><div class="note-r"><span class="note-l">Base</span>Vetiver, Palo Santo, Pachulí</div><div class="frag-insp">Momentos y conexiones duraderas.</div></div>
+  </div>
+
+  <h3 class="sec-h">Retailers Actuales (Validación)</h3>
+  <div class="chips"><div class="chip">🏨 Quivira</div><div class="chip">🏨 The Cape</div><div class="chip">🛍️ Grupo Edith's</div></div>
+
+  <div class="hl"><h4>🎓 Experiencia Adicional</h4><p>Taller exclusivo de perfumería orgánica — experiencia diferenciadora para hoteles, spas y puntos de venta que buscan actividades experienciales.</p></div>
+</div>
+
+<!-- ══════════ PREPARACIÓN ══════════ -->
+<div class="section" id="s-prep">
+  <h1 class="page-title">Fase 1: Preparación</h1>
+  <p class="page-sub">15 minutos que lo cambian todo. El vendedor que llega preparado cierra 3× más.</p>
+
+  <div class="card-grid">
+    <div class="card accent-ocean"><h4>🔍 Investiga el negocio — 10 min</h4><p>Google + Instagram: qué productos ya tienen, qué hueco puedes llenar. Estética visual: ¿tus marcas encajan? Bio/slogan: sus palabras clave son tu gancho. Identifica al tomador de decisiones.</p></div>
+    <div class="card accent-gold"><h4>🎯 Define tu ángulo — 3 min</h4><p>Completa: "Para [negocio], mi propuesta más relevante es [marca] porque..." Prepara UNA frase de apertura específica, no genérica. Enfoque Challenger: muéstrale lo que no sabía.</p></div>
+    <div class="card accent-teal"><h4>🎒 Lo que llevas físicamente — 2 min</h4><p>1 muestra de Cabo Essence lista para oler. Celular con app instalada y obra lista. 1 pieza MIA en su caja. 1 mini canvas o giclée. Tarjetas. Precio de entrada de cada marca memorizado.</p></div>
+  </div>
+
+  <div class="hl">
+    <h4>🏆 Regla de Oro — Phil M. Jones</h4>
+    <p>El primer objeto físico que pones en manos del cliente es el que más probabilidad tiene de venderse. <strong>Empieza SIEMPRE con Cabo Essence</strong>: barrera de entrada baja y el olfato convence antes de que el cerebro racional objete.</p>
+  </div>
+
+  <h3 class="sec-h">Plantilla de Preparación — Completa antes de cada visita</h3>
+  <table class="tbl">
+    <thead><tr><th>Campo</th><th>Tu respuesta</th></tr></thead>
+    <tbody>
+      <tr><td>Nombre del negocio</td><td style="color:var(--text-dim)">___________________</td></tr>
+      <tr><td>Tipo de negocio y público</td><td style="color:var(--text-dim)">___________________</td></tr>
+      <tr><td>Marcas que ya manejan</td><td style="color:var(--text-dim)">___________________</td></tr>
+      <tr><td>Tomador de decisiones</td><td style="color:var(--text-dim)">___________________</td></tr>
+      <tr><td>Marca(s) más relevante(s)</td><td style="color:var(--text-dim)">___________________</td></tr>
+      <tr><td>Problema que voy a plantear</td><td style="color:var(--text-dim)">___________________</td></tr>
+      <tr><td>Beneficio concreto a mostrar</td><td style="color:var(--text-dim)">___________________</td></tr>
+      <tr><td>Objeción más probable</td><td style="color:var(--text-dim)">___________________</td></tr>
+      <tr><td>Mi respuesta preparada</td><td style="color:var(--text-dim)">___________________</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sec-h">Scoring de Prospectos (1-10)</h3>
+  <table class="tbl">
+    <thead><tr><th>Criterio</th><th>Peso</th></tr></thead>
+    <tbody>
+      <tr><td>Alineación de público objetivo</td><td><strong>30%</strong></td></tr>
+      <tr><td>Compatibilidad de precios</td><td><strong>25%</strong></td></tr>
+      <tr><td>Ubicación y tráfico</td><td><strong>20%</strong></td></tr>
+      <tr><td>Reputación y presencia</td><td><strong>15%</strong></td></tr>
+      <tr><td>Potencial de volumen</td><td><strong>10%</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ══════════ PRIMER CONTACTO ══════════ -->
+<div class="section" id="s-contacto">
+  <h1 class="page-title">Fase 2: Primer Contacto</h1>
+  <p class="page-sub">El primer contacto no es para vender — es para abrir la puerta.</p>
+
+  <h3 class="sec-h">Walk-in — Los primeros 20 segundos</h3>
+  <div class="hl">
+    <h4>📝 Di esto exactamente:</h4>
+    <p>"[Observación genuina sobre su tienda]. Hola, me llamo [tu nombre], trabajo con Ivan Guaderrama — no sé si han escuchado de la galería en San José del Cabo. <strong>No vengo a venderles nada hoy</strong>, solo quiero mostrarles algo que sus clientes no han visto antes. <strong>¿Tiene 3 minutos?</strong>"</p>
+  </div>
+
+  <table class="tbl">
+    <thead><tr><th>Frase</th><th>Por qué funciona (Cialdini)</th></tr></thead>
+    <tbody>
+      <tr><td>"No vengo a venderles nada"</td><td>Activa reciprocidad — baja la guardia</td></tr>
+      <tr><td>"3 minutos"</td><td>Compromiso tan pequeño que casi nadie rechaza (pie en la puerta)</td></tr>
+      <tr><td>"Sus clientes no han visto antes"</td><td>Activa curiosidad antes del "no" racional</td></tr>
+      <tr><td>Observación genuina primero</td><td>Attunement (Pink): sintoniza antes de proponer</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sec-h">Plantillas de WhatsApp (máx. 50 palabras)</h3>
+  <div class="card accent-gold"><h4>Para Concept Store</h4><p>"Hola [nombre], vi su concepto en Instagram — impresionante curaduría. Trabajo con Ivan Guaderrama (galería #1 de arte interactivo en América). Tenemos tres marcas locales que creo encajan perfectamente con su ADN. ¿Le parece si paso 10 minutos esta semana?"</p></div>
+  <div class="card accent-coral"><h4>Para Restaurante con Boutique</h4><p>"Hola [nombre], sus clientes que vienen a cenar son exactamente el perfil que busca recuerdos premium de Los Cabos. Tengo el único perfume artesanal nacido aquí y joyería con realidad aumentada. ¿Me permite mostrarles esta semana?"</p></div>
+  <div class="card accent-teal"><h4>Para Tienda Ecléctica</h4><p>"Hola [nombre], su tienda claramente valora lo diferente. Tengo arte que cobra vida con el celular, joyería con AR y el único perfume artesanal de Los Cabos. Nada se consigue en otro lugar. ¿Tiene 10 minutos esta semana?"</p></div>
+
+  <div class="hl">
+    <h4>⚡ Regla de Voss</h4>
+    <p>Termina SIEMPRE con pregunta que invite a un 'sí' fácil. NUNCA termines con "avísame si te interesa" — esa frase muere en el olvido. Si no responden en 48h: <strong>"¿Le llegó bien mi mensaje?"</strong></p>
+  </div>
+
+  <h3 class="sec-h">¿Walk-in o mensaje previo?</h3>
+  <table class="tbl">
+    <thead><tr><th>Tipo de prospecto</th><th>Canal</th><th>Razón</th></tr></thead>
+    <tbody>
+      <tr><td>Restaurante con boutique</td><td><strong>Directo en persona</strong></td><td>El producto necesita experiencia física</td></tr>
+      <tr><td>Boutique accesible</td><td><strong>Directo en persona</strong></td><td>El objeto físico vende</td></tr>
+      <tr><td>Concept store</td><td><strong>Directo en persona</strong></td><td>La demo del arte interactivo cierra el 70%</td></tr>
+      <tr><td>Tour operador</td><td><strong>WhatsApp primero</strong></td><td>Confirmar quién es el decisor</td></tr>
+      <tr><td>Artista / peer</td><td><strong>Instagram / persona en común</strong></td><td>Peer-to-peer — Ivan hace el primer contacto</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ══════════ VISITA SPIN ══════════ -->
+<div class="section" id="s-spin">
+  <h1 class="page-title">Fase 3: La Visita SPIN</h1>
+  <p class="page-sub">Quien controla la visita no es quien habla más — es quien hace las mejores preguntas. 20 minutos estructurados.</p>
+
+  <h3 class="sec-h">Estructura de 20 Minutos</h3>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-label">Min 0–3</div><div class="tl-title">Romper el hielo</div><p>UN comentario genuino sobre su tienda. UNA pregunta de Situación. NO llenes hablando de ti. El que más escucha lleva la delantera.</p></div>
+    <div class="tl-item"><div class="tl-label">Min 3–8</div><div class="tl-title">Preguntas SPIN — el corazón</div><p>S → P → I → N en orden. Cuando el cliente responde la N, ya se vendió solo. AHORA presentas.</p></div>
+    <div class="tl-item"><div class="tl-label">Min 8–14</div><div class="tl-title">Presentación — muestra, no cuentes</div><p>1ro: Cabo Essence (oler sin precio). 2do: App arte interactivo. 3ro: MIA Jewelry en caja. "Ya está en The Cape y Quivira."</p></div>
+    <div class="tl-item"><div class="tl-label">Min 14–20</div><div class="tl-title">Propuesta de bajo riesgo</div><p>"No le pido que decida hoy. Propongo consignación — sin inversión, paga solo lo vendido." Confirma nombre, horario, WhatsApp.</p></div>
+  </div>
+
+  <h3 class="sec-h">Las 4 Preguntas SPIN — Memorízalas</h3>
+  <div class="spin-grid">
+    <div class="spin-card"><div class="spin-letter" style="color:var(--ocean)">S</div><div class="spin-name">Situación</div><p>"¿Qué tipo de recuerdo les piden más sus clientes turistas?"</p></div>
+    <div class="spin-card"><div class="spin-letter" style="color:var(--coral)">P</div><div class="spin-name">Problema</div><p>"¿Ha notado que buscan algo único que no encuentran aquí?"</p></div>
+    <div class="spin-card"><div class="spin-letter" style="color:var(--gold)">I</div><div class="spin-name">Implicación</div><p>"¿Cuántas ventas de impulso calcula que pierde en un día?"</p></div>
+    <div class="spin-card"><div class="spin-letter" style="color:var(--teal)">N</div><div class="spin-name">Necesidad</div><p>"Si tuviera algo que nadie más tiene, ¿qué cambiaría?"</p></div>
+  </div>
+
+  <div class="hl">
+    <h4>🔑 Insight Clave de Rackham</h4>
+    <p>Un cliente que dice "esto podría aumentar mis ventas" es <strong>3× más propenso a comprar</strong> que un cliente al que TÚ le dices lo mismo. La misma frase, dicha por él, vale el triple. Solo presenta el producto DESPUÉS de que el cliente respondió la pregunta N.</p>
+  </div>
+
+  <h3 class="sec-h">Detalle por tipo de pregunta</h3>
+  <div class="acc-item"><div class="acc-head" onclick="toggleAcc(this)"><span>S — Situación: mapea el terreno (máx 2-3)</span><span class="arr">▼</span></div><div class="acc-body"><p>Investiga en Google e Instagram ANTES. No preguntes lo que puedes saber en 5 min de búsqueda.</p><ul><li>"¿Su clientela es principalmente turistas o también local frecuente?"</li><li>"¿Qué tipo de productos mueven mejor en esta época?"</li><li>"¿Tienen ya algún producto de origen local en su selección?"</li></ul><p style="color:var(--coral);margin-top:0.5rem"><strong>Error:</strong> Hacer 6-7 preguntas de Situación seguidas. Aburren.</p></div></div>
+  <div class="acc-item"><div class="acc-head" onclick="toggleAcc(this)"><span>P — Problema: encuentra el dolor (2-3)</span><span class="arr">▼</span></div><div class="acc-body"><p>Cuando el cliente dice el problema en voz alta, lo vuelve real para sí mismo.</p><ul><li>"¿Ha notado que hay clientes que no encuentran nada que los sorprenda?"</li><li>"¿Le ha costado diferenciarse de las otras tiendas del corredor?"</li><li>"¿Sus proveedores le ofrecen exclusividad o venden lo mismo a todos?"</li></ul><p style="color:var(--teal);margin-top:0.5rem"><strong>Éxito:</strong> El cliente describe frustración con sus propias palabras. Escucha sin interrumpir.</p></div></div>
+  <div class="acc-item"><div class="acc-head" onclick="toggleAcc(this)"><span>I — Implicación: amplifica el impacto (3-5) ⭐ LA MÁS PODEROSA</span><span class="arr">▼</span></div><div class="acc-body"><p>Los vendedores TOP hacen <strong>10× más</strong> preguntas de Implicación que los promedio.</p><ul><li>"¿Cuántas ventas de impulso se van sin concretar en una noche buena?"</li><li>"Si competidores tienen algo único que usted no, ¿qué impacto tiene en temporada alta?"</li><li>"¿Qué representa en pesos al mes no tener un producto de alto margen?"</li><li>"Si un turista no encuentra un recuerdo auténtico aquí, ¿a dónde va?"</li></ul><p style="color:var(--gold);margin-top:0.5rem"><strong>Tip:</strong> Practica diciéndolas en voz alta. Son incómodas las primeras veces pero son tu arma más poderosa.</p></div></div>
+  <div class="acc-item"><div class="acc-head" onclick="toggleAcc(this)"><span>N — Necesidad-Beneficio: el cliente se convence solo (1-2)</span><span class="arr">▼</span></div><div class="acc-body"><p>Nunca digas tú el beneficio primero — facilita que él llegue a esa conclusión solo.</p><ul><li>"Si tuviera un producto que nadie más en Los Cabos tiene, ¿qué cambiaría?"</li><li>"¿Cómo afectaría su ticket promedio si añadieran un perfume o joya?"</li><li>"Si pudiera ser el único punto exclusivo, ¿cómo reforzaría su posicionamiento?"</li></ul><p style="color:var(--teal);margin-top:0.5rem"><strong>Señal verde:</strong> Cuando responda con entusiasmo → AHORA presentas el producto.</p></div></div>
+
+  <table class="tbl" style="margin-top:1rem">
+    <thead><tr><th>Letra</th><th>Cuántas</th><th>Cuándo</th><th>Error a evitar</th></tr></thead>
+    <tbody>
+      <tr><td><strong>S</strong></td><td>Máx 2-3</td><td>Primeros 2 min</td><td>Hacer demasiadas — aburren</td></tr>
+      <tr><td><strong>P</strong></td><td>2-3</td><td>Min 3-5</td><td>No escuchar la respuesta</td></tr>
+      <tr><td><strong>I</strong></td><td>3-5</td><td>Min 5-7</td><td>Saltarla por ir al producto</td></tr>
+      <tr><td><strong>N</strong></td><td>1-2</td><td>Min 7-8</td><td>Responder tú en vez del cliente</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ══════════ OBJECIONES ARC ══════════ -->
+<div class="section" id="s-obj">
+  <h1 class="page-title">Fase 4: Objeciones ARC</h1>
+  <p class="page-sub">Una objeción no es rechazo — es petición de más información o más seguridad.</p>
+
+  <div class="spin-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:1.5rem">
+    <div class="spin-card"><div class="spin-letter" style="color:var(--teal)">A</div><div class="spin-name">Aceptar</div><p>Valida la preocupación sin ceder.</p></div>
+    <div class="spin-card"><div class="spin-letter" style="color:var(--ocean)">R</div><div class="spin-name">Reenmarcar</div><p>Cambia la perspectiva del problema.</p></div>
+    <div class="spin-card"><div class="spin-letter" style="color:var(--gold)">C</div><div class="spin-name">Comprometer</div><p>Siguiente paso de bajo riesgo.</p></div>
+  </div>
+
+  <div class="obj-card"><div class="obj-q">🚫 "No tenemos presupuesto"</div><div class="obj-step"><div class="obj-letter a">A</div><div>Entiendo, es una preocupación válida.</div></div><div class="obj-step"><div class="obj-letter r">R</div><div>Por eso el modelo de consignación existe — no invierten un solo peso hasta que se vende.</div></div><div class="obj-step"><div class="obj-letter c">C</div><div>"¿Le envío los términos esta semana para que lo revise sin ningún compromiso?"</div></div></div>
+
+  <div class="obj-card"><div class="obj-q">🚫 "Ya tenemos proveedores"</div><div class="obj-step"><div class="obj-letter a">A</div><div>Excelente, significa que sus clientes ya valoran este tipo de producto.</div></div><div class="obj-step"><div class="obj-letter r">R</div><div>Nuestras marcas no compiten — arte con app y joyería con AR no existen en ningún otro proveedor del mundo.</div></div><div class="obj-step"><div class="obj-letter c">C</div><div>"¿Me permite mostrarle en 2 minutos qué hace diferente a cada pieza?"</div></div></div>
+
+  <div class="obj-card"><div class="obj-q">🚫 "No tenemos espacio"</div><div class="obj-step"><div class="obj-letter a">A</div><div>El espacio es siempre un factor importante.</div></div><div class="obj-step"><div class="obj-letter r">R</div><div>Cabo Essence: 30cm de mostrador. MIA: display de mesa. Arte: 1 QR en pared.</div></div><div class="obj-step"><div class="obj-letter c">C</div><div>"¿Le muestro cómo se vería sin mover nada de lo que ya tiene?"</div></div></div>
+
+  <div class="obj-card"><div class="obj-q">🚫 "Es temporada baja"</div><div class="obj-step"><div class="obj-letter a">A</div><div>Tiene razón, la temporada baja es para administrar.</div></div><div class="obj-step"><div class="obj-letter r">R</div><div>Exactamente por eso nuestros mejores retailers cierran acuerdos ahora — para tener todo listo para la alta.</div></div><div class="obj-step"><div class="obj-letter c">C</div><div>"¿Podríamos hacer el acuerdo hoy y la entrega cuando usted indique?"</div></div></div>
+
+  <div class="obj-card"><div class="obj-q">🚫 "No conozco la marca"</div><div class="obj-step"><div class="obj-letter a">A</div><div>Es completamente normal, no hacemos publicidad masiva.</div></div><div class="obj-step"><div class="obj-letter r">R</div><div>Casi 20 años en Los Cabos. Top 10% TripAdvisor mundial. Mont Blanc, NASA. Ya en The Cape y Quivira.</div></div><div class="obj-step"><div class="obj-letter c">C</div><div>"¿Le muestro los números de rotación en esos puntos de venta?"</div></div></div>
+
+  <div class="obj-card"><div class="obj-q">🚫 "Necesito consultarlo"</div><div class="obj-step"><div class="obj-letter a">A</div><div>Por supuesto, es una decisión que merece evaluarse.</div></div><div class="obj-step"><div class="obj-letter r">R</div><div>Puedo preparar propuesta con términos exactos, márgenes y opciones de consignación.</div></div><div class="obj-step"><div class="obj-letter c">C</div><div>"¿Cuándo podría tener esa conversación? Así le agendo para traerles la propuesta juntos."</div></div></div>
+
+  <div class="hl">
+    <h4>🔄 El 'No' que es 'Todavía No' — Chris Voss</h4>
+    <p>"Parece que esto ya no es una prioridad para ustedes en este momento — lo entiendo. <strong>¿Tiene sentido cerrar este tema o hay algo que pueda hacer diferente?</strong>" — Esta pregunta reabre el 40% de los casos cerrados.</p>
+  </div>
+</div>
+
+<!-- ══════════ CIERRE ══════════ -->
+<div class="section" id="s-cierre">
+  <h1 class="page-title">Fase 5: Cierre</h1>
+  <p class="page-sub">El cierre no es momento dramático — es consecuencia natural de haber hecho bien todo lo anterior.</p>
+
+  <h3 class="sec-h">Señales de Compra — Cierra inmediatamente</h3>
+  <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.5rem">
+    <span class="badge b-teal">Pregunta por precios / cantidades</span>
+    <span class="badge b-teal">Pregunta por tiempos de entrega</span>
+    <span class="badge b-teal">Sostiene el producto y mira dónde colocarlo</span>
+    <span class="badge b-teal">Llama a un colega para mostrarle</span>
+    <span class="badge b-teal">Dice "esto sí le gustaría a mis clientes"</span>
+    <span class="badge b-teal">Negocia condiciones</span>
+  </div>
+
+  <div class="quote-box"><p>Cuando aparezca cualquiera de esas señales, PARA de presentar. Muchos vendedores pierden ventas por continuar cuando el cliente ya quiere cerrar.</p><div class="author">— Phil M. Jones, Exactly What to Say</div></div>
+
+  <h3 class="sec-h">5 Técnicas de Cierre</h3>
+  <div class="card-grid">
+    <div class="card accent-ocean"><h4>🔀 1. Por Elección</h4><p>"¿Prefiere empezar con Cabo Essence o con la colección Sea Bless de MIA?"</p></div>
+    <div class="card accent-teal"><h4>🪜 2. Por Escalón</h4><p>"¿Qué le parece si empezamos con 10 piezas en consignación para ver cómo responde?"</p></div>
+    <div class="card accent-gold"><h4>🧪 3. Por Prueba Piloto</h4><p>"Sin compromiso, probemos 30 días. Si no funciona, retiro el producto sin costo."</p></div>
+    <div class="card accent-coral"><h4>📋 4. Por Resumen</h4><p>"Entonces acordamos [lista de beneficios que él dijo]. ¿Procedemos?"</p></div>
+    <div class="card accent-plum"><h4>⏳ 5. Por Urgencia Legítima</h4><p>"Tenemos capacidad limitada para nuevos retailers este mes. Quiero asegurar su espacio primero."</p></div>
+  </div>
+
+  <h3 class="sec-h">Después del Sí — 5 minutos críticos</h3>
+  <div class="card accent-gold"><h4>📱 Acciones inmediatas:</h4>
+    <p>• Confirma por WhatsApp en el momento: qué acordaron, qué sigue, cuándo.<br>
+    • Pide 2 referidos: "¿Conoce algún otro negocio donde esto podría funcionar?"<br>
+    • Agenda la entrega Y el primer check de ventas ahí mismo.<br>
+    • <strong>NO salgas sin fecha concreta. Un acuerdo sin fecha no existe.</strong></p>
+  </div>
+
+  <h3 class="sec-h">Modelos Comerciales</h3>
+  <table class="tbl">
+    <thead><tr><th>Modelo</th><th>Descripción</th><th>Mejor para</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Consignación</strong></td><td>Sin inversión. Paga solo lo vendido.</td><td>Abrir puertas con indecisos</td></tr>
+      <tr><td><strong>Compra con devolución</strong></td><td>Devuelve no vendido en 30-60 días.</td><td>Retailers cautelosos</td></tr>
+      <tr><td><strong>Compra en firme</strong></td><td>Mayor margen sin devolución.</td><td>Retailers que confían</td></tr>
+      <tr><td><strong>Exclusividad territorial</strong></td><td>Precio preferencial, único en zona.</td><td>Concept stores premium</td></tr>
+      <tr><td><strong>Pop-up temporal</strong></td><td>Espacio temporal para probar.</td><td>Eventos, temporada alta</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ══════════ POST-VENTA ══════════ -->
+<div class="section" id="s-post">
+  <h1 class="page-title">Fase 6: Post-Venta — 90 Días</h1>
+  <p class="page-sub">El 80% abandona después de la primera entrega. Ese abandono es tu mayor competidor.</p>
+
+  <h3 class="sec-h">Cadencia de los 90 Días Críticos</h3>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-label">Día 1</div><div class="tl-title">Entrega</div><p>WhatsApp confirmando + foto de cómo quedó exhibido.</p></div>
+    <div class="tl-item"><div class="tl-label">Día 7</div><div class="tl-title">Primera revisión</div><p>"¿Cómo ha reaccionado su equipo? ¿Alguna pregunta de clientes que pueda resolver?"</p></div>
+    <div class="tl-item"><div class="tl-label">Día 15</div><div class="tl-title">Valor agregado</div><p>Comparte algo útil: reseña de otro retailer, foto en The Cape, dato de rotación.</p></div>
+    <div class="tl-item"><div class="tl-label">Día 30</div><div class="tl-title">Revisión de ventas</div><p>Visita en persona. Propone reposición y agrega UNA nueva referencia del portafolio.</p></div>
+    <div class="tl-item"><div class="tl-label">Día 60</div><div class="tl-title">Novedades</div><p>Presenta nuevas fragancias, nuevas colecciones MIA, nuevos diseños interactivos.</p></div>
+    <div class="tl-item"><div class="tl-label">Día 90</div><div class="tl-title">Expansión</div><p>Evalúa: más espacio, más marcas, acuerdo exclusivo territorial, comisiones por volumen.</p></div>
+  </div>
+
+  <h3 class="sec-h">Capacitar al Equipo del Retailer</h3>
+  <p style="font-size:0.88rem;margin-bottom:1rem">En la entrega, dedica 10 minutos a enseñar al equipo de piso. Ellos son tu fuerza de ventas no pagada. Dales estas 3 frases:</p>
+  <table class="tbl">
+    <thead><tr><th>Marca</th><th>Frase para el equipo de piso</th></tr></thead>
+    <tbody>
+      <tr><td>🌿 Cabo Essence</td><td>"Este es el único perfume nacido y creado en Los Cabos. No existe en ningún otro lado."</td></tr>
+      <tr><td>🎨 Arte Interactivo</td><td>"Escanea esto con tu celular y mira lo que pasa." [deja que lo hagan ellos]</td></tr>
+      <tr><td>💎 MIA Jewelry</td><td>"Esta joya tiene una experiencia de realidad aumentada — es joyería única en el mundo."</td></tr>
+    </tbody>
+  </table>
+
+  <div class="hl">
+    <h4>🔄 Pregunta de Referidos — Día 30 (Cialdini: Reciprocidad)</h4>
+    <p>"¿Conoce algún otro negocio en Los Cabos donde crea que esto podría tener el mismo éxito? Una presentación de su parte abre puertas que yo solo no podría abrir." <strong>Los referidos cierran a tasa 4× mayor que contacto en frío.</strong></p>
+  </div>
+</div>
+
+<!-- ══════════ PSICOLOGÍA DEL PRECIO ══════════ -->
+<div class="section" id="s-precio">
+  <h1 class="page-title">Psicología del Precio</h1>
+  <p class="page-sub">El precio nunca es el problema real. El problema es que el cliente no percibe suficiente valor todavía.</p>
+
+  <h3 class="sec-h">3 Errores Más Costosos</h3>
+  <div class="card accent-coral"><h4>❌ Error 1: Decir el precio demasiado pronto</h4><p>Antes de que entienda el valor, cualquier precio parece caro. El precio llega DESPUÉS de que ya quiere el producto.</p></div>
+  <div class="card accent-coral"><h4>❌ Error 2: Pedir disculpas por el precio</h4><p>"Es un poco caro pero..." confirma la duda ANTES de que el cliente la tenga. Di el precio con seguridad.</p></div>
+  <div class="card accent-coral"><h4>❌ Error 3: Precio sin contexto de valor</h4><p>"Son 1,200 pesos" suena diferente a "Por 1,200 su cliente se lleva el único perfume artesanal de Los Cabos, con bolsa y tarjeta incluidas."</p></div>
+
+  <h3 class="sec-h">Técnica del Anclaje — Cialdini</h3>
+  <table class="tbl">
+    <thead><tr><th>Sin anclaje ❌</th><th>Con anclaje ✅</th></tr></thead>
+    <tbody><tr><td>"El perfume está a 1,200 pesos."<br><span style="color:var(--text-dim)">Evalúa contra su presupuesto.</span></td><td>"El relieve interactivo grande está a 8,500. El perfume artesanal con bolsa y tarjeta está a 1,200."<br><span style="color:var(--teal)">Evalúa 1,200 contra 8,500. De repente parece accesible.</span></td></tr></tbody>
+  </table>
+
+  <h3 class="sec-h">Guión: VALOR → PRECIO → SILENCIO</h3>
+  <div class="card accent-teal"><h4>🌿 Cabo Essence</h4><p>"Este es el único perfume artesanal nacido en Los Cabos — 100% orgánico, vegano, en botella de bambú, listo para regalar con bolsa y tarjeta incluidas. Está a [precio]. <strong>[SILENCIO]</strong>"</p></div>
+  <div class="card accent-coral"><h4>💎 MIA Jewelry</h4><p>"Cada pieza está hecha a mano aquí en Los Cabos por Imelda Guaderrama, con perlas naturales, y viene con realidad aumentada única en el mundo. Esta colección está a [precio]. <strong>[SILENCIO]</strong>"</p></div>
+  <div class="card accent-ocean"><h4>🎨 Arte Interactivo</h4><p>"Esta obra cobra vida cuando la escaneas — sonido, movimiento, efectos. Arte de la Galería #1 de América, colaboraciones con Mont Blanc y NASA. Está a [precio]. <strong>[SILENCIO]</strong>"</p></div>
+
+  <div class="hl"><h4>🤫 Regla del Silencio Después del Precio — Voss</h4><p>Después de decir el precio, <strong>cierra la boca</strong>. El primero que habla, pierde. Si hablas antes de que responda, estás negociando contra ti mismo.</p></div>
+</div>
+
+<!-- ══════════ LENGUAJE CORPORAL ══════════ -->
+<div class="section" id="s-cuerpo">
+  <h1 class="page-title">Lenguaje Corporal</h1>
+  <p class="page-sub">El 93% de la comunicación es no verbal. Las palabras dicen qué piensa. El cuerpo dice qué siente realmente.</p>
+
+  <h3 class="sec-h">Señales de INTERÉS REAL — Avanza y propón</h3>
+  <table class="tbl">
+    <thead><tr><th>Señal</th><th>Significado</th></tr></thead>
+    <tbody>
+      <tr><td>Se inclina hacia adelante</td><td>Involucramiento — su cuerpo sigue su mente hacia el producto</td></tr>
+      <tr><td>Toma el producto y lo examina</td><td>Posesión psicológica (Cialdini) — ya es un poco suyo</td></tr>
+      <tr><td>Hace preguntas específicas</td><td>Precio, cantidades, entrega — el cerebro ya está comprando</td></tr>
+      <tr><td>Llama a un colega</td><td>Busca validación para decisión ya tomada mentalmente</td></tr>
+      <tr><td>Asiente con la cabeza</td><td>Procesando y aceptando. Continúa</td></tr>
+      <tr><td>Sonríe con contacto visual sostenido</td><td>Conexión emocional activa. Momento de proponer</td></tr>
+      <tr><td>Visualiza el producto en su espacio</td><td>"Esto podría ir aquí" — ya lo está colocando mentalmente</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sec-h">Señales de RESISTENCIA — No presiones, pregunta</h3>
+  <table class="tbl">
+    <thead><tr><th>Señal</th><th>Qué hacer</th></tr></thead>
+    <tbody>
+      <tr><td>Cruza los brazos</td><td>Hay barrera. Pregunta qué le preocupa, no argumentes más</td></tr>
+      <tr><td>Mira el reloj / celular</td><td>Perdiste atención. "¿Qué le genera duda hasta ahora?"</td></tr>
+      <tr><td>Respuestas monosilábicas</td><td>No procesa. Cambia producto o ángulo</td></tr>
+      <tr><td>Se aleja físicamente</td><td>Da espacio. Retrocede tú también</td></tr>
+      <tr><td>Sonrisa con labios apretados</td><td>Cortesía ≠ interés. No confundas amabilidad con compra</td></tr>
+      <tr><td>Evita contacto visual</td><td>Incomodidad. Pregunta abierta: "¿Qué le interesaría más?"</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sec-h">Tu Propio Lenguaje Corporal</h3>
+  <div class="card-grid">
+    <div class="card"><h4>Postura abierta</h4><p>Hombros atrás, brazos sin cruzar. Confianza y apertura.</p></div>
+    <div class="card"><h4>Contacto visual 70/30</h4><p>70% ojos, 30% producto. Más de 70% intimida.</p></div>
+    <div class="card"><h4>Espejo sutil</h4><p>Imitar levemente la postura crea rapport inconsciente.</p></div>
+    <div class="card"><h4>Habla despacio</h4><p>Velocidad lenta proyecta autoridad y confianza.</p></div>
+    <div class="card"><h4>Manos visibles</h4><p>En los bolsillos = ocultamiento. Visibles = honestidad.</p></div>
+  </div>
+</div>
+
+<!-- ══════════ URGENCIA GENUINA ══════════ -->
+<div class="section" id="s-urgencia">
+  <h1 class="page-title">Urgencia Genuina</h1>
+  <p class="page-sub">Cómo acelerar el cierre sin presionar. La urgencia falsa destruye confianza para siempre.</p>
+
+  <div class="quote-box"><p>Cuando no hay razón para decidir hoy, el cerebro siempre elige "lo pienso". La urgencia genuina no es presión — es una razón legítima para decidir ahora.</p><div class="author">— Phil M. Jones</div></div>
+
+  <h3 class="sec-h">5 Fuentes de Urgencia Genuina</h3>
+  <div class="card accent-gold"><h4>1. Temporada alta se acerca</h4><p>"Nuestros mejores retailers cierran acuerdos en temporada baja para tener todo montado y exhibido cuando lleguen los turistas. ¿Le gustaría estar listo para noviembre?"</p></div>
+  <div class="card accent-ocean"><h4>2. Capacidad limitada de nuevos retailers</h4><p>"Trabajo con un número limitado de retailers por zona para garantizar exclusividad y buen servicio. Tengo espacio para uno más en esta área — quiero que sea usted."</p></div>
+  <div class="card accent-coral"><h4>3. Colecciones de edición limitada</h4><p>"Esta colección es edición limitada — una vez que se vende el inventario actual, no se reproduce. Sus clientes serán los únicos en tenerla."</p></div>
+  <div class="card accent-teal"><h4>4. Precio actual vs. precio futuro</h4><p>"Las condiciones de consignación de hoy son las de apertura de cuenta. Después del primer pedido las condiciones cambian. ¿Le conviene cerrar hoy?"</p></div>
+  <div class="card accent-plum"><h4>5. El costo de NO actuar ⭐ La más poderosa</h4><p>"Cada mes sin esto en su tienda son [X] ventas de impulso que no ocurren. No hay costo en arrancar — hay costo en no hacerlo."</p></div>
+
+  <div class="hl" style="border-color:rgba(224,123,95,0.3);background:rgba(224,123,95,0.05)"><h4 style="color:var(--coral)">⚠️ Lo que NUNCA debes hacer</h4><p>Nunca inventes escasez que no existe. "Solo me quedan 2 unidades" cuando tienes 50 destruye la confianza si el cliente lo descubre — y en Los Cabos todos se conocen.</p></div>
+</div>
+
+<!-- ══════════ PROPUESTA ESCRITA ══════════ -->
+<div class="section" id="s-propuesta">
+  <h1 class="page-title">La Propuesta Escrita</h1>
+  <p class="page-sub">Que cierre sola cuando tú no estás. Una propuesta no es un catálogo — es continuación de la conversación.</p>
+
+  <div class="hl"><h4>⚠️ Cuándo enviar</h4><p>SOLO cuando el prospecto la pide o acordaron un siguiente paso. Sin conversación previa = catálogo en la puerta = 95% no se lee.</p></div>
+
+  <h3 class="sec-h">Estructura de 6 Secciones</h3>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-label">Sección 1</div><div class="tl-title">Resumen ejecutivo personalizado</div><p>1 párrafo con las palabras del cliente. Si mencionó que pierde ventas de impulso, empieza con eso. Debe pensar "este vendedor sí me escuchó."</p></div>
+    <div class="tl-item"><div class="tl-label">Sección 2</div><div class="tl-title">El problema que resuelve</div><p>No describas productos todavía. Articula el problema identificado en la visita.</p></div>
+    <div class="tl-item"><div class="tl-label">Sección 3</div><div class="tl-title">Solución propuesta + prueba social</div><p>Ahora sí marcas y productos. Fotos, descripción breve, diferenciador. "Ya en The Cape, Quivira, Grupo Edith's."</p></div>
+    <div class="tl-item"><div class="tl-label">Sección 4</div><div class="tl-title">Términos comerciales claros</div><p>Modelo, precios, márgenes, condiciones, devolución, entrega. Sin letra chica. Claridad = confianza.</p></div>
+    <div class="tl-item"><div class="tl-label">Sección 5</div><div class="tl-title">Inversión inicial recomendada</div><p>UNA recomendación específica, no 50 opciones. "Para iniciar, recomiendo esta selección de 15 piezas."</p></div>
+    <div class="tl-item"><div class="tl-label">Sección 6</div><div class="tl-title">Siguiente paso + fecha límite</div><p>"Para confirmar antes del [fecha], escríbame a este número." Sin acción concreta, la propuesta muere.</p></div>
+  </div>
+
+  <div class="hl" style="border-color:rgba(224,123,95,0.3);background:rgba(224,123,95,0.05)"><h4 style="color:var(--coral)">Error más común</h4><p>Enviar PDF con fotos y precios sin contexto personalizado. Eso es un catálogo, no una propuesta. <strong>Personalizar los primeros 2 párrafos duplica la tasa de respuesta.</strong></p></div>
+</div>
+
+<!-- ══════════ PODER DEL SILENCIO ══════════ -->
+<div class="section" id="s-silencio">
+  <h1 class="page-title">El Poder del Silencio</h1>
+  <p class="page-sub">La herramienta más subutilizada en ventas. El que aguanta el silencio controla la conversación.</p>
+
+  <div class="quote-box"><p>El silencio no es vacío — es presión que trabaja para ti.</p><div class="author">— Chris Voss, Never Split the Difference</div></div>
+
+  <h3 class="sec-h">5 Momentos Donde Debes Callarte</h3>
+  <div class="card accent-gold"><h4>1. Después de una pregunta SPIN</h4><p>El cliente necesita tiempo para pensar. Si hablas antes, le robas el proceso de convencerse solo. Aguanta hasta 10 segundos.</p></div>
+  <div class="card accent-coral"><h4>2. Después de decir el precio ⭐</h4><p>El silencio más poderoso y el más difícil. Cierra la boca completamente. El primero que habla hace una concesión. Que sea el cliente.</p></div>
+  <div class="card accent-ocean"><h4>3. Después de la propuesta de consignación</h4><p>Dijiste todo. Deja que procese. Agregar información solo crea confusión y diluye el impacto.</p></div>
+  <div class="card accent-teal"><h4>4. Cuando revisa el producto</h4><p>Si sostiene el perfume o escanea el arte, NO hables. Deja que la experiencia haga el trabajo. Cualquier palabra interrumpe la conexión.</p></div>
+  <div class="card accent-plum"><h4>5. Cuando detectas señal de compra</h4><p>Si dice "esto sí le gustaría a mis clientes" y tú empiezas a hablar más, estás retrasando el cierre. Responde con pregunta de cierre.</p></div>
+
+  <div class="hl"><h4>🏋️ Ejercicio de Voss</h4><p>Después de tu próxima pregunta de precio o cierre, pon el cronómetro del celular. No hables hasta que el cliente hable. Aunque pasen 15, 20, 30 segundos. La primera vez se siente eterno. La segunda, manejable. <strong>La tercera, es tu ventaja.</strong></p></div>
+</div>
+
+<!-- ══════════ GUIONES SPIN ══════════ -->
+<div class="section" id="s-guiones">
+  <h1 class="page-title">Guiones SPIN × Prospecto</h1>
+  <p class="page-sub">Guión SPIN personalizado para cada tipo de prospecto. Adaptable a cualquier negocio similar.</p>
+
+  <div class="acc-item"><div class="acc-head" onclick="toggleAcc(this)"><span>🍸 1. Boutique en Restaurante/Bar Premium (ej. Jazz on the Rocks)</span><span class="arr">▼</span></div><div class="acc-body">
+    <p style="margin-bottom:0.6rem"><strong>Contexto:</strong> Clientes en mood de vacaciones, listos para gastar.</p>
+    <table class="tbl"><tbody>
+      <tr><td style="color:var(--ocean)"><strong>S</strong></td><td>"¿Su clientela es principalmente turistas que vienen a cenar o también tienen local frecuente?"</td></tr>
+      <tr><td style="color:var(--coral)"><strong>P</strong></td><td>"¿Ha notado que clientes buscan algo especial para llevarse pero no encuentran nada que los sorprenda?"</td></tr>
+      <tr><td style="color:var(--gold)"><strong>I</strong></td><td>"Si un cliente no encuentra algo memorable aquí, ¿cuántas ventas de impulso pierde en una noche buena?"</td></tr>
+      <tr><td style="color:var(--teal)"><strong>N</strong></td><td>"Si tuviera un producto que nadie en Los Cabos tiene, ¿qué cambiaría para su negocio?"</td></tr>
+    </tbody></table>
+    <p style="color:var(--gold);font-size:0.82rem">💡 Empieza con Cabo Essence. El ambiente premium pre-dispone al gasto.</p>
+  </div></div>
+
+  <div class="acc-item"><div class="acc-head" onclick="toggleAcc(this)"><span>🌵 2. Tour Operadora (ej. Cactus Tour)</span><span class="arr">▼</span></div><div class="acc-body">
+    <p style="margin-bottom:0.6rem"><strong>Contexto:</strong> Clientes emocionalmente activos buscando recuerdos. DOS oportunidades.</p>
+    <table class="tbl"><tbody>
+      <tr><td style="color:var(--ocean)"><strong>S</strong></td><td>"¿Sus clientes tienen algún punto de contacto físico — recepción, sala de espera — antes del tour?"</td></tr>
+      <tr><td style="color:var(--coral)"><strong>P</strong></td><td>"¿Han notado que sus clientes preguntan dónde comprar algo auténtico de Los Cabos después del tour?"</td></tr>
+      <tr><td style="color:var(--gold)"><strong>I</strong></td><td>"Si cada 10 turistas que terminan un tour pudieran comprar un recuerdo premium aquí, ¿qué representa mensualmente?"</td></tr>
+      <tr><td style="color:var(--teal)"><strong>N</strong></td><td>"¿Les interesaría convertir el post-tour en venta adicional sin gestionar inventario complejo?"</td></tr>
+    </tbody></table>
+    <p style="color:var(--gold);font-size:0.82rem">💡 Lleva DOS propuestas: punto de venta pasivo (CE en mostrador) Y taller experiencial.</p>
+  </div></div>
+
+  <div class="acc-item"><div class="acc-head" onclick="toggleAcc(this)"><span>🎭 3. Boutique Ecléctica (ej. Eclectic Array)</span><span class="arr">▼</span></div><div class="acc-body">
+    <p style="margin-bottom:0.6rem"><strong>Contexto:</strong> Por definición busca lo único. Tu fit más natural — propuesta multi-marca.</p>
+    <table class="tbl"><tbody>
+      <tr><td style="color:var(--ocean)"><strong>S</strong></td><td>"¿Tienen un criterio de curaduría para seleccionar marcas? ¿Qué los hace decir sí?"</td></tr>
+      <tr><td style="color:var(--coral)"><strong>P</strong></td><td>"¿Les ha costado encontrar proveedores con productos realmente únicos — no cosas de mil tiendas?"</td></tr>
+      <tr><td style="color:var(--gold)"><strong>I</strong></td><td>"Si sus competidores captan al cliente que busca lo diferente y ustedes no, ¿qué representa?"</td></tr>
+      <tr><td style="color:var(--teal)"><strong>N</strong></td><td>"Si pudieran ser el punto más ecléctico y único de Los Cabos, ¿cómo afectaría su reputación?"</td></tr>
+    </tbody></table>
+    <p style="color:var(--gold);font-size:0.82rem">💡 Lleva los TRES portafolios. El nombre ya abre la puerta para propuesta multi-marca.</p>
+  </div></div>
+
+  <div class="acc-item"><div class="acc-head" onclick="toggleAcc(this)"><span>✨ 4. Concept Store Premium (ej. Curado) — Prospecto #1</span><span class="arr">▼</span></div><div class="acc-body">
+    <p style="margin-bottom:0.6rem"><strong>Contexto:</strong> Mayor fit, mayor potencial. Exclusividad como gancho.</p>
+    <table class="tbl"><tbody>
+      <tr><td style="color:var(--ocean)"><strong>S</strong></td><td>"¿Curado tiene un posicionamiento de precio específico o rango variado?"</td></tr>
+      <tr><td style="color:var(--coral)"><strong>P</strong></td><td>"¿Han podido conseguir marcas locales al nivel que un concept store premium necesita?"</td></tr>
+      <tr><td style="color:var(--gold)"><strong>I</strong></td><td>"Un concept store sin historia local propia, ¿cómo se diferencia de una tienda de aeropuerto?"</td></tr>
+      <tr><td style="color:var(--teal)"><strong>N</strong></td><td>"Si fueran el único concept store con exclusividad sobre 3 marcas locales, ¿qué significaría?"</td></tr>
+    </tbody></table>
+    <p style="color:var(--gold);font-size:0.82rem">💡 Cierra con exclusividad territorial: "Curado sería el único concept store con estas marcas en Los Cabos."</p>
+  </div></div>
+
+  <div class="acc-item"><div class="acc-head" onclick="toggleAcc(this)"><span>🎨 5. Artista / Colaboración Peer-to-Peer (ej. Sonia Falcone)</span><span class="arr">▼</span></div><div class="acc-body">
+    <p style="margin-bottom:0.6rem"><strong>Contexto:</strong> NO es visita de ventas. Ivan debe hacer el primer contacto directamente.</p>
+    <table class="tbl"><tbody>
+      <tr><td style="color:var(--ocean)"><strong>S</strong></td><td>"¿Tienes algún espacio de galería o punto de encuentro con coleccionistas?"</td></tr>
+      <tr><td style="color:var(--coral)"><strong>P</strong></td><td>"¿Has pensado en complementar tu arte con elementos sensoriales para algo más inmersivo?"</td></tr>
+      <tr><td style="color:var(--gold)"><strong>I</strong></td><td>"Una experiencia que integra olfato y táctil, ¿cómo impactaría la conexión emocional con tu obra?"</td></tr>
+      <tr><td style="color:var(--teal)"><strong>N</strong></td><td>"¿Te interesaría explorar una colaboración donde perfume, joyería y arte convivan en tus eventos?"</td></tr>
+    </tbody></table>
+    <p style="color:var(--gold);font-size:0.82rem">💡 La propuesta es: "¿Hacemos algo juntos que ninguno haría solo?"</p>
+  </div></div>
+</div>
+
+<!-- ══════════ CHECKLIST ══════════ -->
+<div class="section" id="s-check">
+  <h1 class="page-title">Checklist Pre-Visita</h1>
+  <p class="page-sub">Marca cada punto antes de salir. Si no puedes marcar algo, resuélvelo antes de ir. Haz clic para marcar.</p>
+
+  <h3 class="sec-h">🔍 Preparación — 15 minutos</h3>
+  <ul class="check-list">
+    <li onclick="this.classList.toggle('done')"><span class="chk">✓</span>Investigué el negocio en Google + Instagram (10 min)</li>
+    <li onclick="this.classList.toggle('done')"><span class="chk">✓</span>Sé quién es el tomador de decisiones</li>
+    <li onclick="this.classList.toggle('done')"><span class="chk">✓</span>Definí mi ángulo de entrada — frase específica para ESTE negocio</li>
+    <li onclick="this.classList.toggle('done')"><span class="chk">✓</span>Completé la plantilla de preparación</li>
+  </ul>
+
+  <h3 class="sec-h">🎒 Materiales</h3>
+  <ul class="check-list">
+    <li onclick="this.classList.toggle('done')"><span class="chk">✓</span>Muestra de Cabo Essence lista (fragancia hombre Y mujer)</li>
+    <li onclick="this.classList.toggle('done')"><span class="chk">✓</span>Celular con app instalada y obra lista para demo</li>
+    <li onclick="this.classList.toggle('done')"><span class="chk">✓</span>1 pieza de MIA Jewelry en su caja</li>
+    <li onclick="this.classList.toggle('done')"><span class="chk">✓</span>1 mini canvas o giclée enrollado</li>
+    <li onclick="this.classList.toggle('done')"><span class="chk">✓</span>Tarjetas de presentación</li>
+    <li onclick="this.classList.toggle('done')"><span class="chk">✓</span>Sé de memoria el precio de entrada de cada marca</li>
+  </ul>
+
+  <h3 class="sec-h">🧠 Mentalidad</h3>
+  <ul class="check-list">
+    <li onclick="this.classList.toggle('done')"><span class="chk">✓</span>El objetivo de HOY es conseguir una reunión, no cerrar</li>
+    <li onclick="this.classList.toggle('done')"><span class="chk">✓</span>Tengo preparadas las 4 preguntas SPIN para este prospecto</li>
+    <li onclick="this.classList.toggle('done')"><span class="chk">✓</span>Sé mis respuestas para las 3 objeciones más probables</li>
+    <li onclick="this.classList.toggle('done')"><span class="chk">✓</span>Primer objeto en mano será Cabo Essence</li>
+  </ul>
+
+  <h3 class="sec-h">📱 Después de la Visita — 30 minutos</h3>
+  <ul class="check-list">
+    <li onclick="this.classList.toggle('done')"><span class="chk">✓</span>Envié WhatsApp de seguimiento confirmando lo acordado</li>
+    <li onclick="this.classList.toggle('done')"><span class="chk">✓</span>Anoté nombre del decisor, contacto y observación más importante</li>
+    <li onclick="this.classList.toggle('done')"><span class="chk">✓</span>Agendé la fecha del siguiente paso en mi calendario</li>
+    <li onclick="this.classList.toggle('done')"><span class="chk">✓</span>Registré el prospecto en mi pipeline</li>
+  </ul>
+
+  <h3 class="sec-h">📈 Seguimiento Post-Entrega — 90 Días</h3>
+  <ul class="check-list">
+    <li onclick="this.classList.toggle('done')"><span class="chk">✓</span>Día 1: Confirmé entrega y foto del producto exhibido</li>
+    <li onclick="this.classList.toggle('done')"><span class="chk">✓</span>Día 7: Consulté reacción del equipo y clientes</li>
+    <li onclick="this.classList.toggle('done')"><span class="chk">✓</span>Día 15: Compartí algo de valor (dato, foto, reseña)</li>
+    <li onclick="this.classList.toggle('done')"><span class="chk">✓</span>Día 30: Visita de revisión. Propuse reposición</li>
+    <li onclick="this.classList.toggle('done')"><span class="chk">✓</span>Día 60: Presenté novedades del portafolio</li>
+    <li onclick="this.classList.toggle('done')"><span class="chk">✓</span>Día 90: Propuse expansión</li>
+  </ul>
+
+  <div class="hl" style="margin-top:1.5rem"><h4>📞 Contacto Comercial</h4><p><strong>David Quiroz</strong> — Retail Sales & Marketing<br>Email: joy@ivanguaderrama.com · WhatsApp: (624) 267 45 69 · Oficina: (624) 247 13 48<br>L-V 8am–5pm | Sáb 10am–2pm</p></div>
+</div>
+
+</main>
+</div>
+
+<script>
+// Navigation
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const target = item.dataset.s;
+    if(!target) return;
+    goTo(target);
+  });
+});
+
+function goTo(id) {
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  const nav = document.querySelector(`[data-s="${id}"]`);
+  const sec = document.getElementById(`s-${id}`);
+  if(nav) nav.classList.add('active');
+  if(sec) sec.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  // Close mobile sidebar
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+// Accordion
+function toggleAcc(el) { el.parentElement.classList.toggle('open'); }
+
+// Mobile sidebar
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+</script>
+</body>
+</html>
